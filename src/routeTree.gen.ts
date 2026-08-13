@@ -10,33 +10,278 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AppRouteImport } from './routes/app'
+import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
+import { Route as LogoutRouteImport } from './routes/logout'
+import { Route as AppIndexRouteImport } from './routes/app.index'
+import { Route as AppAnalyticsRouteImport } from './routes/app.analytics'
+import { Route as AppApprovalsRouteImport } from './routes/app.approvals'
+import { Route as AppAuditRouteImport } from './routes/app.audit'
+import { Route as AppExamBuilderRouteImport } from './routes/app.exam-builder'
+import { Route as AppGradingRouteImport } from './routes/app.grading'
+import { Route as AppIncidentsRouteImport } from './routes/app.incidents'
+import { Route as AppProctoringRouteImport } from './routes/app.proctoring'
+import { Route as AppProfileRouteImport } from './routes/app.profile'
+import { Route as AppQuestionsRouteImport } from './routes/app.questions'
+import { Route as AppResultsRouteImport } from './routes/app.results'
+import { Route as AppSettingsRouteImport } from './routes/app.settings'
+import { Route as AppUsersRouteImport } from './routes/app.users'
+import { Route as AppExamsIndexRouteImport } from './routes/app.exams.index'
+import { Route as AppExamsExamIdAttemptRouteImport } from './routes/app.exams.$examId.attempt'
+import { Route as AppExamsExamIdPrecheckRouteImport } from './routes/app.exams.$examId.precheck'
+import { Route as AppExamsExamIdSubmittedRouteImport } from './routes/app.exams.$examId.submitted'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppRoute = AppRouteImport.update({
+  id: '/app',
+  path: '/app',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LogoutRoute = LogoutRouteImport.update({
+  id: '/logout',
+  path: '/logout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppIndexRoute = AppIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAnalyticsRoute = AppAnalyticsRouteImport.update({
+  id: '/analytics',
+  path: '/analytics',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppApprovalsRoute = AppApprovalsRouteImport.update({
+  id: '/approvals',
+  path: '/approvals',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAuditRoute = AppAuditRouteImport.update({
+  id: '/audit',
+  path: '/audit',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppExamBuilderRoute = AppExamBuilderRouteImport.update({
+  id: '/exam-builder',
+  path: '/exam-builder',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppGradingRoute = AppGradingRouteImport.update({
+  id: '/grading',
+  path: '/grading',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppIncidentsRoute = AppIncidentsRouteImport.update({
+  id: '/incidents',
+  path: '/incidents',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppProctoringRoute = AppProctoringRouteImport.update({
+  id: '/proctoring',
+  path: '/proctoring',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppProfileRoute = AppProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppQuestionsRoute = AppQuestionsRouteImport.update({
+  id: '/questions',
+  path: '/questions',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppResultsRoute = AppResultsRouteImport.update({
+  id: '/results',
+  path: '/results',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSettingsRoute = AppSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppUsersRoute = AppUsersRouteImport.update({
+  id: '/users',
+  path: '/users',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppExamsIndexRoute = AppExamsIndexRouteImport.update({
+  id: '/exams/',
+  path: '/exams/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppExamsExamIdAttemptRoute = AppExamsExamIdAttemptRouteImport.update({
+  id: '/exams/$examId/attempt',
+  path: '/exams/$examId/attempt',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppExamsExamIdPrecheckRoute = AppExamsExamIdPrecheckRouteImport.update({
+  id: '/exams/$examId/precheck',
+  path: '/exams/$examId/precheck',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppExamsExamIdSubmittedRoute = AppExamsExamIdSubmittedRouteImport.update({
+  id: '/exams/$examId/submitted',
+  path: '/exams/$examId/submitted',
+  getParentRoute: () => AppRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/app': typeof AppRouteWithChildren
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/logout': typeof LogoutRoute
+  '/app/analytics': typeof AppAnalyticsRoute
+  '/app/approvals': typeof AppApprovalsRoute
+  '/app/audit': typeof AppAuditRoute
+  '/app/exam-builder': typeof AppExamBuilderRoute
+  '/app/grading': typeof AppGradingRoute
+  '/app/incidents': typeof AppIncidentsRoute
+  '/app/proctoring': typeof AppProctoringRoute
+  '/app/profile': typeof AppProfileRoute
+  '/app/questions': typeof AppQuestionsRoute
+  '/app/results': typeof AppResultsRoute
+  '/app/settings': typeof AppSettingsRoute
+  '/app/users': typeof AppUsersRoute
+  '/app/': typeof AppIndexRoute
+  '/app/exams/': typeof AppExamsIndexRoute
+  '/app/exams/$examId/attempt': typeof AppExamsExamIdAttemptRoute
+  '/app/exams/$examId/precheck': typeof AppExamsExamIdPrecheckRoute
+  '/app/exams/$examId/submitted': typeof AppExamsExamIdSubmittedRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/logout': typeof LogoutRoute
+  '/app/analytics': typeof AppAnalyticsRoute
+  '/app/approvals': typeof AppApprovalsRoute
+  '/app/audit': typeof AppAuditRoute
+  '/app/exam-builder': typeof AppExamBuilderRoute
+  '/app/grading': typeof AppGradingRoute
+  '/app/incidents': typeof AppIncidentsRoute
+  '/app/proctoring': typeof AppProctoringRoute
+  '/app/profile': typeof AppProfileRoute
+  '/app/questions': typeof AppQuestionsRoute
+  '/app/results': typeof AppResultsRoute
+  '/app/settings': typeof AppSettingsRoute
+  '/app/users': typeof AppUsersRoute
+  '/app': typeof AppIndexRoute
+  '/app/exams': typeof AppExamsIndexRoute
+  '/app/exams/$examId/attempt': typeof AppExamsExamIdAttemptRoute
+  '/app/exams/$examId/precheck': typeof AppExamsExamIdPrecheckRoute
+  '/app/exams/$examId/submitted': typeof AppExamsExamIdSubmittedRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/app': typeof AppRouteWithChildren
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/logout': typeof LogoutRoute
+  '/app/analytics': typeof AppAnalyticsRoute
+  '/app/approvals': typeof AppApprovalsRoute
+  '/app/audit': typeof AppAuditRoute
+  '/app/exam-builder': typeof AppExamBuilderRoute
+  '/app/grading': typeof AppGradingRoute
+  '/app/incidents': typeof AppIncidentsRoute
+  '/app/proctoring': typeof AppProctoringRoute
+  '/app/profile': typeof AppProfileRoute
+  '/app/questions': typeof AppQuestionsRoute
+  '/app/results': typeof AppResultsRoute
+  '/app/settings': typeof AppSettingsRoute
+  '/app/users': typeof AppUsersRoute
+  '/app/': typeof AppIndexRoute
+  '/app/exams/': typeof AppExamsIndexRoute
+  '/app/exams/$examId/attempt': typeof AppExamsExamIdAttemptRoute
+  '/app/exams/$examId/precheck': typeof AppExamsExamIdPrecheckRoute
+  '/app/exams/$examId/submitted': typeof AppExamsExamIdSubmittedRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/app'
+    | '/forgot-password'
+    | '/logout'
+    | '/app/analytics'
+    | '/app/approvals'
+    | '/app/audit'
+    | '/app/exam-builder'
+    | '/app/grading'
+    | '/app/incidents'
+    | '/app/proctoring'
+    | '/app/profile'
+    | '/app/questions'
+    | '/app/results'
+    | '/app/settings'
+    | '/app/users'
+    | '/app/'
+    | '/app/exams/'
+    | '/app/exams/$examId/attempt'
+    | '/app/exams/$examId/precheck'
+    | '/app/exams/$examId/submitted'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/forgot-password'
+    | '/logout'
+    | '/app/analytics'
+    | '/app/approvals'
+    | '/app/audit'
+    | '/app/exam-builder'
+    | '/app/grading'
+    | '/app/incidents'
+    | '/app/proctoring'
+    | '/app/profile'
+    | '/app/questions'
+    | '/app/results'
+    | '/app/settings'
+    | '/app/users'
+    | '/app'
+    | '/app/exams'
+    | '/app/exams/$examId/attempt'
+    | '/app/exams/$examId/precheck'
+    | '/app/exams/$examId/submitted'
+  id:
+    | '__root__'
+    | '/'
+    | '/app'
+    | '/forgot-password'
+    | '/logout'
+    | '/app/analytics'
+    | '/app/approvals'
+    | '/app/audit'
+    | '/app/exam-builder'
+    | '/app/grading'
+    | '/app/incidents'
+    | '/app/proctoring'
+    | '/app/profile'
+    | '/app/questions'
+    | '/app/results'
+    | '/app/settings'
+    | '/app/users'
+    | '/app/'
+    | '/app/exams/'
+    | '/app/exams/$examId/attempt'
+    | '/app/exams/$examId/precheck'
+    | '/app/exams/$examId/submitted'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AppRoute: typeof AppRouteWithChildren
+  ForgotPasswordRoute: typeof ForgotPasswordRoute
+  LogoutRoute: typeof LogoutRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +293,196 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/app': {
+      id: '/app'
+      path: '/app'
+      fullPath: '/app'
+      preLoaderRoute: typeof AppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/forgot-password': {
+      id: '/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof ForgotPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/logout': {
+      id: '/logout'
+      path: '/logout'
+      fullPath: '/logout'
+      preLoaderRoute: typeof LogoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app/': {
+      id: '/app/'
+      path: '/'
+      fullPath: '/app/'
+      preLoaderRoute: typeof AppIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/analytics': {
+      id: '/app/analytics'
+      path: '/analytics'
+      fullPath: '/app/analytics'
+      preLoaderRoute: typeof AppAnalyticsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/approvals': {
+      id: '/app/approvals'
+      path: '/approvals'
+      fullPath: '/app/approvals'
+      preLoaderRoute: typeof AppApprovalsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/audit': {
+      id: '/app/audit'
+      path: '/audit'
+      fullPath: '/app/audit'
+      preLoaderRoute: typeof AppAuditRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/exam-builder': {
+      id: '/app/exam-builder'
+      path: '/exam-builder'
+      fullPath: '/app/exam-builder'
+      preLoaderRoute: typeof AppExamBuilderRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/grading': {
+      id: '/app/grading'
+      path: '/grading'
+      fullPath: '/app/grading'
+      preLoaderRoute: typeof AppGradingRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/incidents': {
+      id: '/app/incidents'
+      path: '/incidents'
+      fullPath: '/app/incidents'
+      preLoaderRoute: typeof AppIncidentsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/proctoring': {
+      id: '/app/proctoring'
+      path: '/proctoring'
+      fullPath: '/app/proctoring'
+      preLoaderRoute: typeof AppProctoringRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/profile': {
+      id: '/app/profile'
+      path: '/profile'
+      fullPath: '/app/profile'
+      preLoaderRoute: typeof AppProfileRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/questions': {
+      id: '/app/questions'
+      path: '/questions'
+      fullPath: '/app/questions'
+      preLoaderRoute: typeof AppQuestionsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/results': {
+      id: '/app/results'
+      path: '/results'
+      fullPath: '/app/results'
+      preLoaderRoute: typeof AppResultsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/settings': {
+      id: '/app/settings'
+      path: '/settings'
+      fullPath: '/app/settings'
+      preLoaderRoute: typeof AppSettingsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/users': {
+      id: '/app/users'
+      path: '/users'
+      fullPath: '/app/users'
+      preLoaderRoute: typeof AppUsersRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/exams/': {
+      id: '/app/exams/'
+      path: '/exams'
+      fullPath: '/app/exams/'
+      preLoaderRoute: typeof AppExamsIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/exams/$examId/attempt': {
+      id: '/app/exams/$examId/attempt'
+      path: '/exams/$examId/attempt'
+      fullPath: '/app/exams/$examId/attempt'
+      preLoaderRoute: typeof AppExamsExamIdAttemptRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/exams/$examId/precheck': {
+      id: '/app/exams/$examId/precheck'
+      path: '/exams/$examId/precheck'
+      fullPath: '/app/exams/$examId/precheck'
+      preLoaderRoute: typeof AppExamsExamIdPrecheckRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/exams/$examId/submitted': {
+      id: '/app/exams/$examId/submitted'
+      path: '/exams/$examId/submitted'
+      fullPath: '/app/exams/$examId/submitted'
+      preLoaderRoute: typeof AppExamsExamIdSubmittedRouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
 
+interface AppRouteChildren {
+  AppAnalyticsRoute: typeof AppAnalyticsRoute
+  AppApprovalsRoute: typeof AppApprovalsRoute
+  AppAuditRoute: typeof AppAuditRoute
+  AppExamBuilderRoute: typeof AppExamBuilderRoute
+  AppGradingRoute: typeof AppGradingRoute
+  AppIncidentsRoute: typeof AppIncidentsRoute
+  AppProctoringRoute: typeof AppProctoringRoute
+  AppProfileRoute: typeof AppProfileRoute
+  AppQuestionsRoute: typeof AppQuestionsRoute
+  AppResultsRoute: typeof AppResultsRoute
+  AppSettingsRoute: typeof AppSettingsRoute
+  AppUsersRoute: typeof AppUsersRoute
+  AppIndexRoute: typeof AppIndexRoute
+  AppExamsIndexRoute: typeof AppExamsIndexRoute
+  AppExamsExamIdAttemptRoute: typeof AppExamsExamIdAttemptRoute
+  AppExamsExamIdPrecheckRoute: typeof AppExamsExamIdPrecheckRoute
+  AppExamsExamIdSubmittedRoute: typeof AppExamsExamIdSubmittedRoute
+}
+
+const AppRouteChildren: AppRouteChildren = {
+  AppAnalyticsRoute: AppAnalyticsRoute,
+  AppApprovalsRoute: AppApprovalsRoute,
+  AppAuditRoute: AppAuditRoute,
+  AppExamBuilderRoute: AppExamBuilderRoute,
+  AppGradingRoute: AppGradingRoute,
+  AppIncidentsRoute: AppIncidentsRoute,
+  AppProctoringRoute: AppProctoringRoute,
+  AppProfileRoute: AppProfileRoute,
+  AppQuestionsRoute: AppQuestionsRoute,
+  AppResultsRoute: AppResultsRoute,
+  AppSettingsRoute: AppSettingsRoute,
+  AppUsersRoute: AppUsersRoute,
+  AppIndexRoute: AppIndexRoute,
+  AppExamsIndexRoute: AppExamsIndexRoute,
+  AppExamsExamIdAttemptRoute: AppExamsExamIdAttemptRoute,
+  AppExamsExamIdPrecheckRoute: AppExamsExamIdPrecheckRoute,
+  AppExamsExamIdSubmittedRoute: AppExamsExamIdSubmittedRoute,
+}
+
+const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AppRoute: AppRouteWithChildren,
+  ForgotPasswordRoute: ForgotPasswordRoute,
+  LogoutRoute: LogoutRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
