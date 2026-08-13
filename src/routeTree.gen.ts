@@ -16,8 +16,12 @@ import { Route as LogoutRouteImport } from './routes/logout'
 import { Route as AppIndexRouteImport } from './routes/app.index'
 import { Route as AppExamBuilderRouteImport } from './routes/app.exam-builder'
 import { Route as AppGradingRouteImport } from './routes/app.grading'
+import { Route as AppIncidentsRouteImport } from './routes/app.incidents'
+import { Route as AppProctoringRouteImport } from './routes/app.proctoring'
 import { Route as AppQuestionsRouteImport } from './routes/app.questions'
 import { Route as AppResultsRouteImport } from './routes/app.results'
+import { Route as AppSettingsRouteImport } from './routes/app.settings'
+import { Route as AppUsersRouteImport } from './routes/app.users'
 import { Route as AppExamsIndexRouteImport } from './routes/app.exams.index'
 import { Route as AppExamsExamIdAttemptRouteImport } from './routes/app.exams.$examId.attempt'
 import { Route as AppExamsExamIdPrecheckRouteImport } from './routes/app.exams.$examId.precheck'
@@ -58,6 +62,16 @@ const AppGradingRoute = AppGradingRouteImport.update({
   path: '/grading',
   getParentRoute: () => AppRoute,
 } as any)
+const AppIncidentsRoute = AppIncidentsRouteImport.update({
+  id: '/incidents',
+  path: '/incidents',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppProctoringRoute = AppProctoringRouteImport.update({
+  id: '/proctoring',
+  path: '/proctoring',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppQuestionsRoute = AppQuestionsRouteImport.update({
   id: '/questions',
   path: '/questions',
@@ -66,6 +80,16 @@ const AppQuestionsRoute = AppQuestionsRouteImport.update({
 const AppResultsRoute = AppResultsRouteImport.update({
   id: '/results',
   path: '/results',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSettingsRoute = AppSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppUsersRoute = AppUsersRouteImport.update({
+  id: '/users',
+  path: '/users',
   getParentRoute: () => AppRoute,
 } as any)
 const AppExamsIndexRoute = AppExamsIndexRouteImport.update({
@@ -96,8 +120,12 @@ export interface FileRoutesByFullPath {
   '/logout': typeof LogoutRoute
   '/app/exam-builder': typeof AppExamBuilderRoute
   '/app/grading': typeof AppGradingRoute
+  '/app/incidents': typeof AppIncidentsRoute
+  '/app/proctoring': typeof AppProctoringRoute
   '/app/questions': typeof AppQuestionsRoute
   '/app/results': typeof AppResultsRoute
+  '/app/settings': typeof AppSettingsRoute
+  '/app/users': typeof AppUsersRoute
   '/app/': typeof AppIndexRoute
   '/app/exams/': typeof AppExamsIndexRoute
   '/app/exams/$examId/attempt': typeof AppExamsExamIdAttemptRoute
@@ -110,8 +138,12 @@ export interface FileRoutesByTo {
   '/logout': typeof LogoutRoute
   '/app/exam-builder': typeof AppExamBuilderRoute
   '/app/grading': typeof AppGradingRoute
+  '/app/incidents': typeof AppIncidentsRoute
+  '/app/proctoring': typeof AppProctoringRoute
   '/app/questions': typeof AppQuestionsRoute
   '/app/results': typeof AppResultsRoute
+  '/app/settings': typeof AppSettingsRoute
+  '/app/users': typeof AppUsersRoute
   '/app': typeof AppIndexRoute
   '/app/exams': typeof AppExamsIndexRoute
   '/app/exams/$examId/attempt': typeof AppExamsExamIdAttemptRoute
@@ -126,8 +158,12 @@ export interface FileRoutesById {
   '/logout': typeof LogoutRoute
   '/app/exam-builder': typeof AppExamBuilderRoute
   '/app/grading': typeof AppGradingRoute
+  '/app/incidents': typeof AppIncidentsRoute
+  '/app/proctoring': typeof AppProctoringRoute
   '/app/questions': typeof AppQuestionsRoute
   '/app/results': typeof AppResultsRoute
+  '/app/settings': typeof AppSettingsRoute
+  '/app/users': typeof AppUsersRoute
   '/app/': typeof AppIndexRoute
   '/app/exams/': typeof AppExamsIndexRoute
   '/app/exams/$examId/attempt': typeof AppExamsExamIdAttemptRoute
@@ -143,8 +179,12 @@ export interface FileRouteTypes {
     | '/logout'
     | '/app/exam-builder'
     | '/app/grading'
+    | '/app/incidents'
+    | '/app/proctoring'
     | '/app/questions'
     | '/app/results'
+    | '/app/settings'
+    | '/app/users'
     | '/app/'
     | '/app/exams/'
     | '/app/exams/$examId/attempt'
@@ -157,8 +197,12 @@ export interface FileRouteTypes {
     | '/logout'
     | '/app/exam-builder'
     | '/app/grading'
+    | '/app/incidents'
+    | '/app/proctoring'
     | '/app/questions'
     | '/app/results'
+    | '/app/settings'
+    | '/app/users'
     | '/app'
     | '/app/exams'
     | '/app/exams/$examId/attempt'
@@ -172,8 +216,12 @@ export interface FileRouteTypes {
     | '/logout'
     | '/app/exam-builder'
     | '/app/grading'
+    | '/app/incidents'
+    | '/app/proctoring'
     | '/app/questions'
     | '/app/results'
+    | '/app/settings'
+    | '/app/users'
     | '/app/'
     | '/app/exams/'
     | '/app/exams/$examId/attempt'
@@ -239,6 +287,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppGradingRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/incidents': {
+      id: '/app/incidents'
+      path: '/incidents'
+      fullPath: '/app/incidents'
+      preLoaderRoute: typeof AppIncidentsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/proctoring': {
+      id: '/app/proctoring'
+      path: '/proctoring'
+      fullPath: '/app/proctoring'
+      preLoaderRoute: typeof AppProctoringRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/questions': {
       id: '/app/questions'
       path: '/questions'
@@ -251,6 +313,20 @@ declare module '@tanstack/react-router' {
       path: '/results'
       fullPath: '/app/results'
       preLoaderRoute: typeof AppResultsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/settings': {
+      id: '/app/settings'
+      path: '/settings'
+      fullPath: '/app/settings'
+      preLoaderRoute: typeof AppSettingsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/users': {
+      id: '/app/users'
+      path: '/users'
+      fullPath: '/app/users'
+      preLoaderRoute: typeof AppUsersRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/exams/': {
@@ -287,8 +363,12 @@ declare module '@tanstack/react-router' {
 interface AppRouteChildren {
   AppExamBuilderRoute: typeof AppExamBuilderRoute
   AppGradingRoute: typeof AppGradingRoute
+  AppIncidentsRoute: typeof AppIncidentsRoute
+  AppProctoringRoute: typeof AppProctoringRoute
   AppQuestionsRoute: typeof AppQuestionsRoute
   AppResultsRoute: typeof AppResultsRoute
+  AppSettingsRoute: typeof AppSettingsRoute
+  AppUsersRoute: typeof AppUsersRoute
   AppIndexRoute: typeof AppIndexRoute
   AppExamsIndexRoute: typeof AppExamsIndexRoute
   AppExamsExamIdAttemptRoute: typeof AppExamsExamIdAttemptRoute
@@ -299,8 +379,12 @@ interface AppRouteChildren {
 const AppRouteChildren: AppRouteChildren = {
   AppExamBuilderRoute: AppExamBuilderRoute,
   AppGradingRoute: AppGradingRoute,
+  AppIncidentsRoute: AppIncidentsRoute,
+  AppProctoringRoute: AppProctoringRoute,
   AppQuestionsRoute: AppQuestionsRoute,
   AppResultsRoute: AppResultsRoute,
+  AppSettingsRoute: AppSettingsRoute,
+  AppUsersRoute: AppUsersRoute,
   AppIndexRoute: AppIndexRoute,
   AppExamsIndexRoute: AppExamsIndexRoute,
   AppExamsExamIdAttemptRoute: AppExamsExamIdAttemptRoute,
