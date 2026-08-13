@@ -40,7 +40,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const match =
       DEMO_ACCOUNTS.find((a) => a.email.toLowerCase() === email.trim().toLowerCase()) ??
       DEMO_ACCOUNTS.find((a) => a.role === role) ??
-      DEMO_ACCOUNTS[0];
+      DEMO_ACCOUNTS[0]!;
 
     const next: SessionUser = {
       email: match.email,
