@@ -14,6 +14,10 @@ import { Route as AppRouteImport } from './routes/app'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as LogoutRouteImport } from './routes/logout'
 import { Route as AppIndexRouteImport } from './routes/app.index'
+import { Route as AppExamBuilderRouteImport } from './routes/app.exam-builder'
+import { Route as AppGradingRouteImport } from './routes/app.grading'
+import { Route as AppQuestionsRouteImport } from './routes/app.questions'
+import { Route as AppResultsRouteImport } from './routes/app.results'
 import { Route as AppExamsIndexRouteImport } from './routes/app.exams.index'
 import { Route as AppExamsExamIdAttemptRouteImport } from './routes/app.exams.$examId.attempt'
 import { Route as AppExamsExamIdPrecheckRouteImport } from './routes/app.exams.$examId.precheck'
@@ -44,6 +48,26 @@ const AppIndexRoute = AppIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AppRoute,
 } as any)
+const AppExamBuilderRoute = AppExamBuilderRouteImport.update({
+  id: '/exam-builder',
+  path: '/exam-builder',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppGradingRoute = AppGradingRouteImport.update({
+  id: '/grading',
+  path: '/grading',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppQuestionsRoute = AppQuestionsRouteImport.update({
+  id: '/questions',
+  path: '/questions',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppResultsRoute = AppResultsRouteImport.update({
+  id: '/results',
+  path: '/results',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppExamsIndexRoute = AppExamsIndexRouteImport.update({
   id: '/exams/',
   path: '/exams/',
@@ -70,6 +94,10 @@ export interface FileRoutesByFullPath {
   '/app': typeof AppRouteWithChildren
   '/forgot-password': typeof ForgotPasswordRoute
   '/logout': typeof LogoutRoute
+  '/app/exam-builder': typeof AppExamBuilderRoute
+  '/app/grading': typeof AppGradingRoute
+  '/app/questions': typeof AppQuestionsRoute
+  '/app/results': typeof AppResultsRoute
   '/app/': typeof AppIndexRoute
   '/app/exams/': typeof AppExamsIndexRoute
   '/app/exams/$examId/attempt': typeof AppExamsExamIdAttemptRoute
@@ -80,6 +108,10 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/logout': typeof LogoutRoute
+  '/app/exam-builder': typeof AppExamBuilderRoute
+  '/app/grading': typeof AppGradingRoute
+  '/app/questions': typeof AppQuestionsRoute
+  '/app/results': typeof AppResultsRoute
   '/app': typeof AppIndexRoute
   '/app/exams': typeof AppExamsIndexRoute
   '/app/exams/$examId/attempt': typeof AppExamsExamIdAttemptRoute
@@ -92,6 +124,10 @@ export interface FileRoutesById {
   '/app': typeof AppRouteWithChildren
   '/forgot-password': typeof ForgotPasswordRoute
   '/logout': typeof LogoutRoute
+  '/app/exam-builder': typeof AppExamBuilderRoute
+  '/app/grading': typeof AppGradingRoute
+  '/app/questions': typeof AppQuestionsRoute
+  '/app/results': typeof AppResultsRoute
   '/app/': typeof AppIndexRoute
   '/app/exams/': typeof AppExamsIndexRoute
   '/app/exams/$examId/attempt': typeof AppExamsExamIdAttemptRoute
@@ -105,6 +141,10 @@ export interface FileRouteTypes {
     | '/app'
     | '/forgot-password'
     | '/logout'
+    | '/app/exam-builder'
+    | '/app/grading'
+    | '/app/questions'
+    | '/app/results'
     | '/app/'
     | '/app/exams/'
     | '/app/exams/$examId/attempt'
@@ -115,6 +155,10 @@ export interface FileRouteTypes {
     | '/'
     | '/forgot-password'
     | '/logout'
+    | '/app/exam-builder'
+    | '/app/grading'
+    | '/app/questions'
+    | '/app/results'
     | '/app'
     | '/app/exams'
     | '/app/exams/$examId/attempt'
@@ -126,6 +170,10 @@ export interface FileRouteTypes {
     | '/app'
     | '/forgot-password'
     | '/logout'
+    | '/app/exam-builder'
+    | '/app/grading'
+    | '/app/questions'
+    | '/app/results'
     | '/app/'
     | '/app/exams/'
     | '/app/exams/$examId/attempt'
@@ -177,6 +225,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/exam-builder': {
+      id: '/app/exam-builder'
+      path: '/exam-builder'
+      fullPath: '/app/exam-builder'
+      preLoaderRoute: typeof AppExamBuilderRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/grading': {
+      id: '/app/grading'
+      path: '/grading'
+      fullPath: '/app/grading'
+      preLoaderRoute: typeof AppGradingRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/questions': {
+      id: '/app/questions'
+      path: '/questions'
+      fullPath: '/app/questions'
+      preLoaderRoute: typeof AppQuestionsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/results': {
+      id: '/app/results'
+      path: '/results'
+      fullPath: '/app/results'
+      preLoaderRoute: typeof AppResultsRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/exams/': {
       id: '/app/exams/'
       path: '/exams'
@@ -209,6 +285,10 @@ declare module '@tanstack/react-router' {
 }
 
 interface AppRouteChildren {
+  AppExamBuilderRoute: typeof AppExamBuilderRoute
+  AppGradingRoute: typeof AppGradingRoute
+  AppQuestionsRoute: typeof AppQuestionsRoute
+  AppResultsRoute: typeof AppResultsRoute
   AppIndexRoute: typeof AppIndexRoute
   AppExamsIndexRoute: typeof AppExamsIndexRoute
   AppExamsExamIdAttemptRoute: typeof AppExamsExamIdAttemptRoute
@@ -217,6 +297,10 @@ interface AppRouteChildren {
 }
 
 const AppRouteChildren: AppRouteChildren = {
+  AppExamBuilderRoute: AppExamBuilderRoute,
+  AppGradingRoute: AppGradingRoute,
+  AppQuestionsRoute: AppQuestionsRoute,
+  AppResultsRoute: AppResultsRoute,
   AppIndexRoute: AppIndexRoute,
   AppExamsIndexRoute: AppExamsIndexRoute,
   AppExamsExamIdAttemptRoute: AppExamsExamIdAttemptRoute,

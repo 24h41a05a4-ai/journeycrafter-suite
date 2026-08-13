@@ -1,0 +1,127 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
+import { useAuth } from "@/lib/auth";
+import { INCIDENTS } from "@/lib/mock-data";
+import { DataTable, PageHeader, Panel, Stat, Tag, Td, statusTone } from "@/components/ztap/primitives";
+import { cn } from "@/lib/utils";
+
+export const Route = createFileRoute("/app/incidents")({
+  head: () => ({
+    meta: [
+      { title: "Incident review — ZTAP" },
+      {
+        name: "description",
+        content: "Review AI proctoring incidents with evidence, confidence scores and human adjudication outcomes.",
+      },
+      { property: "og:title", content: "Incident review — ZTAP" },
+      { property: "og:description", content: "Adjudicate proctoring incidents with evidence and audit trail." },
+    ],
+  }),
+  component: Incidents,
+});
+
+function Incidents() {
+  const { user } = useAuth();
+  const controller = user?.role === "CONTROLLER";
+  const [sel, setSel] = useState(INCIDENTS[0]!.id);
+  const incident = INCIDENTS.find((i) => i.id === sel)!;
+
+  return (
+    <>
+      <PageHeader
+        eyebrow={controller ? "Examination Controller" : "Proctor"}
+        title={controller ? "Malpractice cases" : "Incident review"}
+        description={
+          controller
+            ? "Only the controller may void an attempt or record a disciplinary outcome. Decisions require a written reason."
+            : "Every AI flag needs a human verdict: dismiss, warn, or escalate to the Examination Controller."
+        }
+        actions={<Tag tone="danger">1 critical</Tag>}
+      />
+
+      <div className="grid gap-4 sm:grid-cols-4">
+        <Stat label="Open cases" value={3} tone="warning" />
+        <Stat label="Critical" value={1} tone="danger" />
+        <Stat label="Dismissed (24h)" value={7} tone="success" />
+        <Stat label="Escalated" value={1} tone="danger" />
+      </div>
+
+      <div className="grid gap-4 lg:grid-cols-[1fr_0.9fr]">
+        <Panel title="Incidents">
+          <DataTable columns={["Ref", "Candidate", "Signal", "Severity", "Status"]}>
+            {INCIDENTS.map((i) => (
+              <tr
+                key={i.id}
+                onClick={() => setSel(i.id)}
+                className={cn("cursor-pointer", sel === i.id && "bg-primary/8")}
+              >
+                <Td className="label-mono">{i.id}</Td>
+                <Td className="text-xs">{i.candidate}</Td>
+                <Td className="text-xs">{i.signal}</Td>
+                <Td>
+                  <Tag tone={statusTone(i.severity)}>{i.severity}</Tag>
+                </Td>
+                <Td>
+                  <Tag tone={statusTone(i.status)}>{i.status.replaceAll("_", " ")}</Tag>
+                </Td>
+              </tr>
+            ))}
+          </DataTable>
+        </Panel>
+
+        <div className="space-y-4">
+          <Panel title={`Evidence · ${incident.id}`} subtitle={incident.signal}>
+            <div className="grid grid-cols-2 gap-3">
+              {["Frame 14:22:09", "Frame 14:22:11", "Audio 8s clip", "Event context"].map((e) => (
+                <div key={e} className="grid aspect-video place-items-center rounded-lg border border-border bg-surface text-xs text-muted-foreground">
+                  {e}
+                </div>
+              ))}
+            </div>
+            <dl className="mt-4 grid grid-cols-2 gap-4 text-sm">
+              {[
+                ["Exam", incident.exam],
+                ["Detected at", incident.at],
+                ["Model confidence", `${(incident.confidence * 100).toFixed(0)}%`],
+                ["Candidate", incident.candidate],
+              ].map(([k, v]) => (
+                <div key={k}>
+                  <dt className="label-mono">{k}</dt>
+                  <dd className="mt-1 font-mono text-xs">{v}</dd>
+                </div>
+              ))}
+            </dl>
+          </Panel>
+
+          <Panel title="Adjudication">
+            <Textarea rows={3} placeholder="Reason for decision (mandatory, audited)…" />
+            <div className="mt-4 flex flex-wrap gap-2">
+              <Button size="sm" variant="secondary">
+                Dismiss — false positive
+              </Button>
+              <Button size="sm" variant="secondary">
+                Warn candidate
+              </Button>
+              {controller ? (
+                <>
+                  <Button size="sm" variant="destructive">
+                    Void attempt
+                  </Button>
+                  <Button size="sm" variant="destructive">
+                    Record disciplinary outcome
+                  </Button>
+                </>
+              ) : (
+                <Button size="sm" variant="destructive">
+                  Escalate to controller
+                </Button>
+              )}
+            </div>
+          </Panel>
+        </div>
+      </div>
+    </>
+  );
+}
