@@ -14,6 +14,10 @@ import { Route as AppRouteImport } from './routes/app'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as LogoutRouteImport } from './routes/logout'
 import { Route as AppIndexRouteImport } from './routes/app.index'
+import { Route as AppExamsIndexRouteImport } from './routes/app.exams.index'
+import { Route as AppExamsExamIdAttemptRouteImport } from './routes/app.exams.$examId.attempt'
+import { Route as AppExamsExamIdPrecheckRouteImport } from './routes/app.exams.$examId.precheck'
+import { Route as AppExamsExamIdSubmittedRouteImport } from './routes/app.exams.$examId.submitted'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -40,6 +44,26 @@ const AppIndexRoute = AppIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AppRoute,
 } as any)
+const AppExamsIndexRoute = AppExamsIndexRouteImport.update({
+  id: '/exams/',
+  path: '/exams/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppExamsExamIdAttemptRoute = AppExamsExamIdAttemptRouteImport.update({
+  id: '/exams/$examId/attempt',
+  path: '/exams/$examId/attempt',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppExamsExamIdPrecheckRoute = AppExamsExamIdPrecheckRouteImport.update({
+  id: '/exams/$examId/precheck',
+  path: '/exams/$examId/precheck',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppExamsExamIdSubmittedRoute = AppExamsExamIdSubmittedRouteImport.update({
+  id: '/exams/$examId/submitted',
+  path: '/exams/$examId/submitted',
+  getParentRoute: () => AppRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -47,12 +71,20 @@ export interface FileRoutesByFullPath {
   '/forgot-password': typeof ForgotPasswordRoute
   '/logout': typeof LogoutRoute
   '/app/': typeof AppIndexRoute
+  '/app/exams/': typeof AppExamsIndexRoute
+  '/app/exams/$examId/attempt': typeof AppExamsExamIdAttemptRoute
+  '/app/exams/$examId/precheck': typeof AppExamsExamIdPrecheckRoute
+  '/app/exams/$examId/submitted': typeof AppExamsExamIdSubmittedRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/logout': typeof LogoutRoute
   '/app': typeof AppIndexRoute
+  '/app/exams': typeof AppExamsIndexRoute
+  '/app/exams/$examId/attempt': typeof AppExamsExamIdAttemptRoute
+  '/app/exams/$examId/precheck': typeof AppExamsExamIdPrecheckRoute
+  '/app/exams/$examId/submitted': typeof AppExamsExamIdSubmittedRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -61,13 +93,44 @@ export interface FileRoutesById {
   '/forgot-password': typeof ForgotPasswordRoute
   '/logout': typeof LogoutRoute
   '/app/': typeof AppIndexRoute
+  '/app/exams/': typeof AppExamsIndexRoute
+  '/app/exams/$examId/attempt': typeof AppExamsExamIdAttemptRoute
+  '/app/exams/$examId/precheck': typeof AppExamsExamIdPrecheckRoute
+  '/app/exams/$examId/submitted': typeof AppExamsExamIdSubmittedRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/app' | '/forgot-password' | '/logout' | '/app/'
+  fullPaths:
+    | '/'
+    | '/app'
+    | '/forgot-password'
+    | '/logout'
+    | '/app/'
+    | '/app/exams/'
+    | '/app/exams/$examId/attempt'
+    | '/app/exams/$examId/precheck'
+    | '/app/exams/$examId/submitted'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/forgot-password' | '/logout' | '/app'
-  id: '__root__' | '/' | '/app' | '/forgot-password' | '/logout' | '/app/'
+  to:
+    | '/'
+    | '/forgot-password'
+    | '/logout'
+    | '/app'
+    | '/app/exams'
+    | '/app/exams/$examId/attempt'
+    | '/app/exams/$examId/precheck'
+    | '/app/exams/$examId/submitted'
+  id:
+    | '__root__'
+    | '/'
+    | '/app'
+    | '/forgot-password'
+    | '/logout'
+    | '/app/'
+    | '/app/exams/'
+    | '/app/exams/$examId/attempt'
+    | '/app/exams/$examId/precheck'
+    | '/app/exams/$examId/submitted'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -114,15 +177,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/exams/': {
+      id: '/app/exams/'
+      path: '/exams'
+      fullPath: '/app/exams/'
+      preLoaderRoute: typeof AppExamsIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/exams/$examId/attempt': {
+      id: '/app/exams/$examId/attempt'
+      path: '/exams/$examId/attempt'
+      fullPath: '/app/exams/$examId/attempt'
+      preLoaderRoute: typeof AppExamsExamIdAttemptRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/exams/$examId/precheck': {
+      id: '/app/exams/$examId/precheck'
+      path: '/exams/$examId/precheck'
+      fullPath: '/app/exams/$examId/precheck'
+      preLoaderRoute: typeof AppExamsExamIdPrecheckRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/exams/$examId/submitted': {
+      id: '/app/exams/$examId/submitted'
+      path: '/exams/$examId/submitted'
+      fullPath: '/app/exams/$examId/submitted'
+      preLoaderRoute: typeof AppExamsExamIdSubmittedRouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
 
 interface AppRouteChildren {
   AppIndexRoute: typeof AppIndexRoute
+  AppExamsIndexRoute: typeof AppExamsIndexRoute
+  AppExamsExamIdAttemptRoute: typeof AppExamsExamIdAttemptRoute
+  AppExamsExamIdPrecheckRoute: typeof AppExamsExamIdPrecheckRoute
+  AppExamsExamIdSubmittedRoute: typeof AppExamsExamIdSubmittedRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
   AppIndexRoute: AppIndexRoute,
+  AppExamsIndexRoute: AppExamsIndexRoute,
+  AppExamsExamIdAttemptRoute: AppExamsExamIdAttemptRoute,
+  AppExamsExamIdPrecheckRoute: AppExamsExamIdPrecheckRoute,
+  AppExamsExamIdSubmittedRoute: AppExamsExamIdSubmittedRoute,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
