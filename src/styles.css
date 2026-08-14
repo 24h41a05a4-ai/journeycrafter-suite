@@ -5,18 +5,18 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * ZTAP — Zero-Trust AI Assessment Platform design system.
- * Dark security-console aesthetic: deep navy surfaces, signal-cyan primary,
- * amber caution, crimson alert. All colors are oklch semantic tokens.
+ * ZTAP assessment platform — Centific / aegis.ai brand system.
+ * Light, product-grade surfaces: violet primary, magenta accent, cyan support,
+ * slate neutrals, Poppins typography.
  */
 
 @theme inline {
-  --radius-sm: calc(var(--radius) - 3px);
-  --radius-md: calc(var(--radius) - 1px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 10px);
-  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -28,6 +28,9 @@
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-brand-pink: var(--brand-pink);
+  --color-brand-cyan: var(--brand-cyan);
+  --color-brand-navy: var(--brand-navy);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
@@ -57,54 +60,53 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  --shadow-panel: 0 1px 0 0 oklch(1 0 0 / 6%) inset, 0 18px 40px -24px oklch(0 0 0 / 70%);
-  --shadow-glow: 0 0 0 1px oklch(0.78 0.13 195 / 35%), 0 0 34px -8px oklch(0.78 0.13 195 / 45%);
+  --shadow-panel: 0 1px 3px rgba(15, 23, 42, 0.06), 0 8px 30px -18px rgba(15, 23, 42, 0.18);
+  --shadow-glow: 0 8px 30px -10px rgba(89, 41, 208, 0.45);
 }
 
 :root {
-  --radius: 0.5rem;
-  --background: oklch(0.17 0.028 258);
-  --foreground: oklch(0.95 0.006 250);
-  --surface: oklch(0.213 0.03 258);
-  --surface-foreground: oklch(0.95 0.006 250);
-  --card: oklch(0.221 0.031 258);
-  --card-foreground: oklch(0.95 0.006 250);
-  --popover: oklch(0.201 0.03 258);
-  --popover-foreground: oklch(0.95 0.006 250);
-  --primary: oklch(0.79 0.132 194);
-  --primary-foreground: oklch(0.18 0.03 240);
-  --secondary: oklch(0.28 0.033 258);
-  --secondary-foreground: oklch(0.93 0.008 250);
-  --muted: oklch(0.26 0.03 258);
-  --muted-foreground: oklch(0.68 0.021 254);
-  --accent: oklch(0.31 0.042 258);
-  --accent-foreground: oklch(0.95 0.006 250);
-  --destructive: oklch(0.63 0.216 20);
-  --destructive-foreground: oklch(0.98 0.005 250);
-  --warning: oklch(0.8 0.152 78);
-  --warning-foreground: oklch(0.2 0.04 60);
-  --success: oklch(0.74 0.15 155);
-  --success-foreground: oklch(0.18 0.03 160);
-  --border: oklch(0.31 0.031 258);
-  --input: oklch(0.29 0.031 258);
-  --ring: oklch(0.79 0.132 194);
-  --chart-1: oklch(0.79 0.132 194);
-  --chart-2: oklch(0.74 0.15 155);
-  --chart-3: oklch(0.8 0.152 78);
-  --chart-4: oklch(0.63 0.216 20);
-  --chart-5: oklch(0.67 0.13 275);
-  --sidebar: oklch(0.148 0.026 258);
-  --sidebar-foreground: oklch(0.9 0.01 250);
-  --sidebar-primary: oklch(0.79 0.132 194);
-  --sidebar-primary-foreground: oklch(0.18 0.03 240);
-  --sidebar-accent: oklch(0.24 0.032 258);
-  --sidebar-accent-foreground: oklch(0.96 0.006 250);
-  --sidebar-border: oklch(0.26 0.028 258);
-  --sidebar-ring: oklch(0.79 0.132 194);
-}
-
-.dark {
-  color-scheme: dark;
+  --radius: 12px;
+  --background: #f8f9fc;
+  --foreground: #0f172a;
+  --surface: #f1f5f9;
+  --surface-foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --primary: #5929d0;
+  --primary-foreground: #ffffff;
+  --brand-pink: #cf008b;
+  --brand-cyan: #22d3ee;
+  --brand-navy: #0e2e89;
+  --secondary: #f1f5f9;
+  --secondary-foreground: #1e293b;
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+  --accent: #e8e5ff;
+  --accent-foreground: #5929d0;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --warning: #e4902e;
+  --warning-foreground: #ffffff;
+  --success: #16a34a;
+  --success-foreground: #ffffff;
+  --border: #e2e8f0;
+  --input: #cbd5e1;
+  --ring: #9b8ede;
+  --chart-1: #5929d0;
+  --chart-2: #01cab8;
+  --chart-3: #e4902e;
+  --chart-4: #cf008b;
+  --chart-5: #6b8ef0;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #1e293b;
+  --sidebar-primary: #5929d0;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e8e5ff;
+  --sidebar-accent-foreground: #5929d0;
+  --sidebar-border: #e2e8f0;
+  --sidebar-ring: #9b8ede;
 }
 
 @layer base {
@@ -116,40 +118,38 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
+    font-size: 15px;
     -webkit-font-smoothing: antialiased;
   }
 
   h1,
   h2,
   h3 {
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
+    font-weight: 600;
   }
 }
 
 @utility grid-backdrop {
   background-image:
-    radial-gradient(120% 90% at 15% -10%, oklch(0.79 0.132 194 / 14%), transparent 60%),
-    radial-gradient(90% 80% at 100% 0%, oklch(0.67 0.13 275 / 12%), transparent 55%),
-    linear-gradient(oklch(1 0 0 / 3.5%) 1px, transparent 1px),
-    linear-gradient(90deg, oklch(1 0 0 / 3.5%) 1px, transparent 1px);
-  background-size:
-    100% 100%,
-    100% 100%,
-    46px 46px,
-    46px 46px;
+    linear-gradient(135deg, #ede9ff 0%, #f5eeff 30%, #ffe4f7 60%, #ffffff 100%);
+}
+
+@utility brand-gradient {
+  background-image: linear-gradient(90deg, #a855f7 0%, #6b8ef0 50%, #01cab8 100%);
 }
 
 @utility panel {
   background-color: var(--color-card);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-panel);
 }
 
 @utility label-mono {
   font-family: var(--font-mono);
   font-size: 0.6875rem;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--color-muted-foreground);
 }
