@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 export type AnswerProps<T = unknown> = {
   value: T;
   onChange: (next: T) => void;
-  readOnly?: boolean;
+  readOnly?: boolean | undefined;
 };
 
 export function OptionRow({
@@ -18,9 +18,9 @@ export function OptionRow({
   index: number;
   label: string;
   selected: boolean;
-  multi?: boolean;
+  multi?: boolean | undefined;
   onClick: () => void;
-  disabled?: boolean;
+  disabled?: boolean | undefined;
 }) {
   return (
     <button
