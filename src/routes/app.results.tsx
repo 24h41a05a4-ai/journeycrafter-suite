@@ -21,7 +21,7 @@ export const Route = createFileRoute("/app/results")({
 
 function Results() {
   const { user } = useAuth();
-  const examiner = user?.role === "EXAMINER";
+  const examiner = user?.role === "FACULTY";
 
   return (
     <>
