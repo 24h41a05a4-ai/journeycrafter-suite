@@ -24,7 +24,7 @@ export const Route = createFileRoute("/app/incidents")({
 
 function Incidents() {
   const { user } = useAuth();
-  const controller = user?.role === "CONTROLLER";
+  const controller = user?.role === "ADMIN";
   const [sel, setSel] = useState(INCIDENTS[0]!.id);
   const incident = INCIDENTS.find((i) => i.id === sel)!;
 

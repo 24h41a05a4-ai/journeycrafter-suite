@@ -53,12 +53,20 @@ function Dashboard() {
         actions={<Tag tone="success">MFA verified</Tag>}
       />
       {user.role === "STUDENT" ? <StudentHome /> : null}
-      {user.role === "FACULTY" ? <FacultyHome /> : null}
-      {user.role === "EXAMINER" ? <ExaminerHome /> : null}
+      {user.role === "FACULTY" ? (
+        <>
+          <FacultyHome />
+          <ExaminerHome />
+        </>
+      ) : null}
       {user.role === "PROCTOR" ? <ProctorHome /> : null}
-      {user.role === "ADMIN" ? <AdminHome /> : null}
-      {user.role === "CONTROLLER" ? <ControllerHome /> : null}
-      {user.role === "AUDITOR" ? <AuditorHome /> : null}
+      {user.role === "ADMIN" ? (
+        <>
+          <AdminHome />
+          <ControllerHome />
+          <AuditorHome />
+        </>
+      ) : null}
     </>
   );
 }

@@ -21,13 +21,10 @@ export const Route = createFileRoute("/app/users")({
 });
 
 const PERMISSIONS: { role: Role; scope: string }[] = [
-  { role: "STUDENT", scope: "Own attempts, own results" },
-  { role: "FACULTY", scope: "Question bank (author), exam drafts" },
-  { role: "EXAMINER", scope: "Masked answers, marks, comments" },
-  { role: "PROCTOR", scope: "Live sessions, flags, session lock" },
-  { role: "CONTROLLER", scope: "Approvals, publication, disciplinary" },
-  { role: "AUDITOR", scope: "Read-only audit trail & analytics" },
-  { role: "ADMIN", scope: "Accounts, roles, platform configuration" },
+  { role: "STUDENT", scope: "Own attempts, own answers, own results" },
+  { role: "FACULTY", scope: "Question bank, exam config, grading, result sheets" },
+  { role: "PROCTOR", scope: "Live sessions, integrity signals, session lock" },
+  { role: "ADMIN", scope: "Accounts, roles, approvals, platform configuration" },
 ];
 
 function UsersScreen() {
