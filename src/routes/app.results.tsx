@@ -37,7 +37,17 @@ function Results() {
         }
         actions={
           examiner ? (
-            <Button size="sm" variant="secondary">
+            <Button
+              size="sm"
+              variant="secondary"
+              onClick={() => {
+                downloadCsv("ztap-result-sheet.csv", [
+                  ["Exam", "Title", "Score", "Max", "Grade", "Integrity", "Status"],
+                  ...RESULTS.map((r) => [r.exam, r.title, r.score, r.max, r.grade, r.integrity, r.status]),
+                ]);
+                toast.success("Result sheet exported", { description: `${RESULTS.length} rows · ztap-result-sheet.csv` });
+              }}
+            >
               Export CSV
             </Button>
           ) : null
