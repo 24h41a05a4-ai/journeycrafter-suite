@@ -116,29 +116,39 @@ function Incidents() {
           </Panel>
 
           <Panel title="Adjudication">
-            <Textarea rows={3} placeholder="Reason for decision (mandatory, audited)…" />
+            <Textarea
+              rows={3}
+              value={note}
+              onChange={(e) => setNote(e.target.value)}
+              placeholder="Reason for decision (mandatory, audited)…"
+            />
             <div className="mt-4 flex flex-wrap gap-2">
-              <Button size="sm" variant="secondary">
+              <Button size="sm" variant="secondary" onClick={() => decide("DISMISSED", "dismissed as false positive", "success")}>
                 Dismiss — false positive
               </Button>
-              <Button size="sm" variant="secondary">
+              <Button size="sm" variant="secondary" onClick={() => decide("WARNED", "candidate warned", "warning")}>
                 Warn candidate
               </Button>
               {controller ? (
                 <>
-                  <Button size="sm" variant="destructive">
+                  <Button size="sm" variant="destructive" onClick={() => decide("VOIDED", "attempt voided", "danger")}>
                     Void attempt
                   </Button>
-                  <Button size="sm" variant="destructive">
+                  <Button size="sm" variant="destructive" onClick={() => decide("DISCIPLINARY", "disciplinary outcome recorded", "danger")}>
                     Record disciplinary outcome
                   </Button>
                 </>
               ) : (
-                <Button size="sm" variant="destructive">
+                <Button size="sm" variant="destructive" onClick={() => decide("ESCALATED", "escalated to controller", "danger")}>
                   Escalate to controller
                 </Button>
               )}
             </div>
+            {incident.note ? (
+              <p className="mt-3 rounded-lg border border-border bg-surface/60 p-3 text-xs text-muted-foreground">
+                Last recorded reason: {incident.note}
+              </p>
+            ) : null}
           </Panel>
         </div>
       </div>
