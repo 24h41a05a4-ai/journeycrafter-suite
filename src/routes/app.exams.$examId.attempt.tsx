@@ -1,6 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Eye, Flag, Play, ShieldAlert, Timer } from "lucide-react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { EXAMS, LANGUAGES } from "@/lib/mock-data";
@@ -71,6 +72,7 @@ function Attempt() {
   const [choice, setChoice] = useState<number | null>(null);
   const [lang, setLang] = useState("Python");
   const [ran, setRan] = useState(false);
+  const [marked, setMarked] = useState<number[]>([]);
 
   useEffect(() => {
     const t = setInterval(() => {
@@ -247,8 +249,17 @@ function Attempt() {
             ) : null}
 
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-5">
-              <Button variant="ghost" size="sm">
-                <Flag className="size-4" /> Mark for review
+              <Button
+                variant="ghost"
+                size="sm"
+                className={cn(marked.includes(q.n) && "text-warning")}
+                onClick={() => {
+                  const on = !marked.includes(q.n);
+                  setMarked((m) => (on ? [...m, q.n] : m.filter((n) => n !== q.n)));
+                  toast.info(on ? `Question ${q.n} marked for review` : `Review flag cleared on question ${q.n}`);
+                }}
+              >
+                <Flag className="size-4" /> {marked.includes(q.n) ? "Marked for review" : "Mark for review"}
               </Button>
               <div className="flex gap-2">
                 <Button

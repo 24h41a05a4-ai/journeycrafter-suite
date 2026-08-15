@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { downloadCsv } from "@/lib/actions";
 import { useAuth } from "@/lib/auth";
 import { RESULTS } from "@/lib/mock-data";
 import { DataTable, PageHeader, Panel, Stat, Tag, Td, statusTone } from "@/components/ztap/primitives";
@@ -35,7 +37,17 @@ function Results() {
         }
         actions={
           examiner ? (
-            <Button size="sm" variant="secondary">
+            <Button
+              size="sm"
+              variant="secondary"
+              onClick={() => {
+                downloadCsv("ztap-result-sheet.csv", [
+                  ["Exam", "Title", "Score", "Max", "Grade", "Integrity", "Status"],
+                  ...RESULTS.map((r) => [r.exam, r.title, r.score, r.max, r.grade, r.integrity, r.status]),
+                ]);
+                toast.success("Result sheet exported", { description: `${RESULTS.length} rows · ztap-result-sheet.csv` });
+              }}
+            >
               Export CSV
             </Button>
           ) : null

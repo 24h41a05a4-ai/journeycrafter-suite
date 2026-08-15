@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -27,6 +28,27 @@ function SettingsScreen() {
   const [secureBrowser, setSecureBrowser] = useState(true);
   const [autoLock, setAutoLock] = useState(false);
   const [recording, setRecording] = useState(true);
+  const [idle, setIdle] = useState(10);
+  const [retention, setRetention] = useState(365);
+  const [runtimes, setRuntimes] = useState<Record<string, boolean>>(
+    Object.fromEntries(LANGUAGES.map((l) => [l.name, l.enabled])),
+  );
+  const [version, setVersion] = useState(41);
+
+  const save = () => {
+    if (idle < 1 || retention < 30) {
+      toast.error("Invalid policy values", {
+        description: "Idle timeout must be ≥ 1 min and evidence retention ≥ 30 days.",
+      });
+      return;
+    }
+    const next = version + 1;
+    setVersion(next);
+    const enabled = Object.entries(runtimes).filter(([, v]) => v).length;
+    toast.success(`Configuration saved as v${next}`, {
+      description: `MFA ${mfaRequired ? "required" : "optional"} · kiosk ${secureBrowser ? "on" : "off"} · auto-lock ${autoLock ? "on" : "off"} · recording ${recording ? "on" : "off"} · idle ${idle} min · retention ${retention} d · ${enabled} runtimes enabled`,
+    });
+  };
 
   return (
     <>
@@ -34,7 +56,14 @@ function SettingsScreen() {
         eyebrow="Administrator"
         title="Platform settings"
         description="Configuration changes are versioned and require a reason. Security-relevant toggles notify the Examination Controller."
-        actions={<Button size="sm">Save changes</Button>}
+        actions={
+          <div className="flex items-center gap-3">
+            <span className="label-mono">config v{version}</span>
+            <Button size="sm" onClick={save}>
+              Save changes
+            </Button>
+          </div>
+        }
       />
 
       <div className="grid gap-4 lg:grid-cols-2">
@@ -57,11 +86,11 @@ function SettingsScreen() {
             <div className="grid gap-4 border-t border-border pt-4 sm:grid-cols-2">
               <div className="space-y-2">
                 <Label htmlFor="idle">Idle timeout (min)</Label>
-                <Input id="idle" type="number" defaultValue={10} />
+                <Input id="idle" type="number" value={idle} onChange={(e) => setIdle(Number(e.target.value))} />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="ret">Evidence retention (days)</Label>
-                <Input id="ret" type="number" defaultValue={365} />
+                <Input id="ret" type="number" value={retention} onChange={(e) => setRetention(Number(e.target.value))} />
               </div>
             </div>
           </div>
@@ -94,7 +123,13 @@ function SettingsScreen() {
               <Td className="font-mono text-xs">{l.time} ms</Td>
               <Td className="font-mono text-xs">{l.mem} MB</Td>
               <Td>
-                <Switch defaultChecked={l.enabled} />
+                <Switch
+                  checked={runtimes[l.name] ?? false}
+                  onCheckedChange={(v) => {
+                    setRuntimes((r) => ({ ...r, [l.name]: Boolean(v) }));
+                    toast.info(`${l.name} ${v ? "enabled" : "disabled"} for new exams`);
+                  }}
+                />
               </Td>
             </tr>
           ))}

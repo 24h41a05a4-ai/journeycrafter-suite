@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Send } from "lucide-react";
+import { toast } from "sonner";
+import { nowStamp, refId } from "@/lib/actions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -30,6 +32,38 @@ function ExamBuilder() {
   const [perDifficulty, setPerDifficulty] = useState(true);
   const [fixedForAll, setFixedForAll] = useState(false);
   const [perQuestionTimers, setPerQuestionTimers] = useState(true);
+  const [meta, setMeta] = useState({
+    title: "Data Structures & Algorithms — Mid Term",
+    code: "CS204",
+    duration: 120,
+    marks: 100,
+  });
+  const [langs, setLangs] = useState<Record<string, boolean>>(
+    Object.fromEntries(LANGUAGES.map((l) => [l.name, l.enabled])),
+  );
+  const [submitted, setSubmitted] = useState<string | null>(null);
+
+  const submitForApproval = () => {
+    if (fixedForAll && shuffleQuestions) {
+      toast.error("Resolve the randomisation conflict first", {
+        description: "A fixed paper cannot also be shuffled per student.",
+      });
+      return;
+    }
+    if (meta.title.trim().length < 5 || !meta.code.trim()) {
+      toast.error("Title and course code are required");
+      return;
+    }
+    if (!Object.values(langs).some(Boolean)) {
+      toast.error("Enable at least one language for the programming section");
+      return;
+    }
+    const ref = refId("APR");
+    setSubmitted(ref);
+    toast.success(`${ref} sent to the Examination Controller`, {
+      description: `${meta.code} · ${meta.marks} marks · ${meta.duration} min · sealed until approval (${nowStamp()})`,
+    });
+  };
 
   return (
     <>
@@ -38,9 +72,12 @@ function ExamBuilder() {
         title="Exam builder"
         description="Draft EX-4411 · Data Structures & Algorithms Mid Term. Submitting sends the paper to the Examination Controller for approval; it stays sealed until then."
         actions={
-          <Button size="sm">
-            <Send className="size-4" /> Submit for approval
-          </Button>
+          <div className="flex items-center gap-3">
+            {submitted ? <Tag tone="success">{submitted} pending approval</Tag> : null}
+            <Button size="sm" onClick={submitForApproval}>
+              <Send className="size-4" /> Submit for approval
+            </Button>
+          </div>
         }
       />
 
@@ -49,19 +86,19 @@ function ExamBuilder() {
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-2">
               <Label htmlFor="title">Exam title</Label>
-              <Input id="title" defaultValue="Data Structures & Algorithms — Mid Term" />
+              <Input id="title" value={meta.title} onChange={(e) => setMeta((m) => ({ ...m, title: e.target.value }))} />
             </div>
             <div className="space-y-2">
               <Label htmlFor="code">Course code</Label>
-              <Input id="code" defaultValue="CS204" />
+              <Input id="code" value={meta.code} onChange={(e) => setMeta((m) => ({ ...m, code: e.target.value }))} />
             </div>
             <div className="space-y-2">
               <Label htmlFor="dur">Exam duration (min)</Label>
-              <Input id="dur" type="number" defaultValue={120} />
+              <Input id="dur" type="number" value={meta.duration} onChange={(e) => setMeta((m) => ({ ...m, duration: Number(e.target.value) }))} />
             </div>
             <div className="space-y-2">
               <Label htmlFor="marks">Total marks</Label>
-              <Input id="marks" type="number" defaultValue={100} />
+              <Input id="marks" type="number" value={meta.marks} onChange={(e) => setMeta((m) => ({ ...m, marks: Number(e.target.value) }))} />
             </div>
           </div>
         </Panel>
@@ -114,12 +151,21 @@ function ExamBuilder() {
         </DataTable>
       </Panel>
 
-      <Panel title="Allowed languages for section C">
+      <Panel title="Allowed languages for section C" subtitle="Click a language to allow or disallow it">
         <div className="flex flex-wrap gap-2">
           {LANGUAGES.map((l) => (
-            <Tag key={l.name} tone={l.enabled ? "success" : "neutral"}>
-              {l.name} {l.version}
-            </Tag>
+            <button
+              key={l.name}
+              type="button"
+              onClick={() => {
+                setLangs((s) => ({ ...s, [l.name]: !s[l.name] }));
+                toast.info(`${l.name} ${langs[l.name] ? "removed from" : "allowed for"} section C`);
+              }}
+            >
+              <Tag tone={langs[l.name] ? "success" : "neutral"}>
+                {l.name} {l.version}
+              </Tag>
+            </button>
           ))}
         </div>
       </Panel>

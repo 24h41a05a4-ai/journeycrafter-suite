@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import { toast } from "sonner";
+import { nowStamp } from "@/lib/actions";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { useAuth } from "@/lib/auth";
@@ -25,8 +27,26 @@ export const Route = createFileRoute("/app/incidents")({
 function Incidents() {
   const { user } = useAuth();
   const controller = user?.role === "ADMIN";
+  const [cases, setCases] = useState(INCIDENTS.map((i) => ({ ...i, note: "" })));
   const [sel, setSel] = useState(INCIDENTS[0]!.id);
-  const incident = INCIDENTS.find((i) => i.id === sel)!;
+  const [note, setNote] = useState("");
+  const incident = cases.find((i) => i.id === sel) ?? cases[0]!;
+
+  const decide = (status: string, label: string, tone: "success" | "warning" | "danger") => {
+    if (note.trim().length < 8) {
+      toast.error("A written reason is mandatory", { description: "Enter at least 8 characters — decisions are audited." });
+      return;
+    }
+    setCases((list) => list.map((c) => (c.id === incident.id ? { ...c, status, note: note.trim() } : c)));
+    const notify = tone === "danger" ? toast.warning : tone === "warning" ? toast.info : toast.success;
+    notify(`${incident.id} · ${label}`, {
+      description: `Recorded by ${user?.name ?? "reviewer"} at ${nowStamp()} · appended to the audit chain`,
+    });
+    setNote("");
+  };
+
+  const open = cases.filter((c) => c.status !== "DISMISSED" && c.status !== "VOIDED").length;
+
 
   return (
     <>
@@ -42,16 +62,16 @@ function Incidents() {
       />
 
       <div className="grid gap-4 sm:grid-cols-4">
-        <Stat label="Open cases" value={3} tone="warning" />
-        <Stat label="Critical" value={1} tone="danger" />
-        <Stat label="Dismissed (24h)" value={7} tone="success" />
-        <Stat label="Escalated" value={1} tone="danger" />
+        <Stat label="Open cases" value={open} tone="warning" />
+        <Stat label="Critical" value={cases.filter((c) => c.severity === "CRITICAL").length} tone="danger" />
+        <Stat label="Dismissed" value={cases.filter((c) => c.status === "DISMISSED").length} tone="success" />
+        <Stat label="Escalated" value={cases.filter((c) => c.status === "ESCALATED").length} tone="danger" />
       </div>
 
       <div className="grid gap-4 lg:grid-cols-[1fr_0.9fr]">
         <Panel title="Incidents">
           <DataTable columns={["Ref", "Candidate", "Signal", "Severity", "Status"]}>
-            {INCIDENTS.map((i) => (
+            {cases.map((i) => (
               <tr
                 key={i.id}
                 onClick={() => setSel(i.id)}
@@ -96,29 +116,39 @@ function Incidents() {
           </Panel>
 
           <Panel title="Adjudication">
-            <Textarea rows={3} placeholder="Reason for decision (mandatory, audited)…" />
+            <Textarea
+              rows={3}
+              value={note}
+              onChange={(e) => setNote(e.target.value)}
+              placeholder="Reason for decision (mandatory, audited)…"
+            />
             <div className="mt-4 flex flex-wrap gap-2">
-              <Button size="sm" variant="secondary">
+              <Button size="sm" variant="secondary" onClick={() => decide("DISMISSED", "dismissed as false positive", "success")}>
                 Dismiss — false positive
               </Button>
-              <Button size="sm" variant="secondary">
+              <Button size="sm" variant="secondary" onClick={() => decide("WARNED", "candidate warned", "warning")}>
                 Warn candidate
               </Button>
               {controller ? (
                 <>
-                  <Button size="sm" variant="destructive">
+                  <Button size="sm" variant="destructive" onClick={() => decide("VOIDED", "attempt voided", "danger")}>
                     Void attempt
                   </Button>
-                  <Button size="sm" variant="destructive">
+                  <Button size="sm" variant="destructive" onClick={() => decide("DISCIPLINARY", "disciplinary outcome recorded", "danger")}>
                     Record disciplinary outcome
                   </Button>
                 </>
               ) : (
-                <Button size="sm" variant="destructive">
+                <Button size="sm" variant="destructive" onClick={() => decide("ESCALATED", "escalated to controller", "danger")}>
                   Escalate to controller
                 </Button>
               )}
             </div>
+            {incident.note ? (
+              <p className="mt-3 rounded-lg border border-border bg-surface/60 p-3 text-xs text-muted-foreground">
+                Last recorded reason: {incident.note}
+              </p>
+            ) : null}
           </Panel>
         </div>
       </div>

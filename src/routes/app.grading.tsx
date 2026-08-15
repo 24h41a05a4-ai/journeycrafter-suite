@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import { toast } from "sonner";
+import { nowStamp } from "@/lib/actions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -31,9 +33,43 @@ const RUBRIC = [
 ];
 
 function Grading() {
+  const [queue, setQueue] = useState(GRADING_QUEUE.map((g) => ({ ...g })));
   const [selected, setSelected] = useState(GRADING_QUEUE[0]!.id);
   const [scores, setScores] = useState<number[]>([3, 2, 2, 1]);
+  const [comments, setComments] = useState("");
+  const [gradedToday, setGradedToday] = useState(62);
   const total = scores.reduce((a, b) => a + b, 0);
+
+  const pendingIds = queue.filter((g) => g.status !== "GRADED").map((g) => g.id);
+
+  const advance = (from: string) => {
+    const next = pendingIds.find((id) => id !== from);
+    if (next) setSelected(next);
+    setScores([0, 0, 0, 0]);
+    setComments("");
+    return next;
+  };
+
+  const skip = () => {
+    const next = advance(selected);
+    toast.info(next ? `Skipped ${selected}` : "No other pending submissions", {
+      description: next ? `Now grading ${next} — the skipped item stays in the queue.` : undefined,
+    });
+  };
+
+  const saveAndNext = () => {
+    if (comments.trim().length < 5) {
+      toast.error("Examiner comments are required", { description: "Candidates must see a justification for the marks." });
+      return;
+    }
+    setQueue((q) => q.map((g) => (g.id === selected ? { ...g, status: "GRADED" } : g)));
+    setGradedToday((n) => n + 1);
+    toast.success(`${selected} graded ${total}/10`, {
+      description: `Saved at ${nowStamp()} · rubric breakdown and comments written to the audit trail`,
+    });
+    advance(selected);
+  };
+
 
   return (
     <>
@@ -41,20 +77,20 @@ function Grading() {
         eyebrow="Examiner"
         title="Grading queue"
         description="Candidate identity is masked. Every mark, change and comment is written to the audit trail with your examiner ID and a reason."
-        actions={<Tag tone="warning">41 pending</Tag>}
+        actions={<Tag tone="warning">{pendingIds.length} pending</Tag>}
       />
 
       <div className="grid gap-4 sm:grid-cols-4">
-        <Stat label="Pending" value={41} tone="warning" />
+        <Stat label="Pending" value={pendingIds.length} tone="warning" />
         <Stat label="Hybrid code reviews" value={9} tone="primary" />
-        <Stat label="Graded today" value={62} tone="success" />
+        <Stat label="Graded today" value={gradedToday} tone="success" />
         <Stat label="Disputes" value={2} tone="danger" />
       </div>
 
       <div className="grid gap-4 lg:grid-cols-[0.9fr_1.1fr]">
         <Panel title="Queue">
           <DataTable columns={["Submission", "Question", "Max", "Status"]}>
-            {GRADING_QUEUE.map((g) => (
+            {queue.map((g) => (
               <tr
                 key={g.id}
                 onClick={() => setSelected(g.id)}
@@ -110,13 +146,21 @@ function Grading() {
               </div>
               <div className="space-y-2">
                 <Label htmlFor="comments">Examiner comments (visible to candidate)</Label>
-                <Textarea id="comments" rows={3} placeholder="Feedback and justification for marks…" />
+                <Textarea
+                  id="comments"
+                  rows={3}
+                  value={comments}
+                  onChange={(e) => setComments(e.target.value)}
+                  placeholder="Feedback and justification for marks…"
+                />
               </div>
               <div className="flex gap-2">
-                <Button variant="secondary" className="flex-1">
+                <Button variant="secondary" className="flex-1" onClick={skip}>
                   Skip
                 </Button>
-                <Button className="flex-1">Save & next</Button>
+                <Button className="flex-1" onClick={saveAndNext}>
+                  Save &amp; next
+                </Button>
               </div>
             </div>
           </Panel>
