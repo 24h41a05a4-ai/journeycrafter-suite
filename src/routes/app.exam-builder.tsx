@@ -30,6 +30,38 @@ function ExamBuilder() {
   const [perDifficulty, setPerDifficulty] = useState(true);
   const [fixedForAll, setFixedForAll] = useState(false);
   const [perQuestionTimers, setPerQuestionTimers] = useState(true);
+  const [meta, setMeta] = useState({
+    title: "Data Structures & Algorithms — Mid Term",
+    code: "CS204",
+    duration: 120,
+    marks: 100,
+  });
+  const [langs, setLangs] = useState<Record<string, boolean>>(
+    Object.fromEntries(LANGUAGES.map((l) => [l.name, l.enabled])),
+  );
+  const [submitted, setSubmitted] = useState<string | null>(null);
+
+  const submitForApproval = () => {
+    if (fixedForAll && shuffleQuestions) {
+      toast.error("Resolve the randomisation conflict first", {
+        description: "A fixed paper cannot also be shuffled per student.",
+      });
+      return;
+    }
+    if (meta.title.trim().length < 5 || !meta.code.trim()) {
+      toast.error("Title and course code are required");
+      return;
+    }
+    if (!Object.values(langs).some(Boolean)) {
+      toast.error("Enable at least one language for the programming section");
+      return;
+    }
+    const ref = refId("APR");
+    setSubmitted(ref);
+    toast.success(`${ref} sent to the Examination Controller`, {
+      description: `${meta.code} · ${meta.marks} marks · ${meta.duration} min · sealed until approval (${nowStamp()})`,
+    });
+  };
 
   return (
     <>
@@ -38,9 +70,12 @@ function ExamBuilder() {
         title="Exam builder"
         description="Draft EX-4411 · Data Structures & Algorithms Mid Term. Submitting sends the paper to the Examination Controller for approval; it stays sealed until then."
         actions={
-          <Button size="sm">
-            <Send className="size-4" /> Submit for approval
-          </Button>
+          <div className="flex items-center gap-3">
+            {submitted ? <Tag tone="success">{submitted} pending approval</Tag> : null}
+            <Button size="sm" onClick={submitForApproval}>
+              <Send className="size-4" /> Submit for approval
+            </Button>
+          </div>
         }
       />
 
