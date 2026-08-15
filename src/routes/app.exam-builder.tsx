@@ -86,19 +86,19 @@ function ExamBuilder() {
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-2">
               <Label htmlFor="title">Exam title</Label>
-              <Input id="title" defaultValue="Data Structures & Algorithms — Mid Term" />
+              <Input id="title" value={meta.title} onChange={(e) => setMeta((m) => ({ ...m, title: e.target.value }))} />
             </div>
             <div className="space-y-2">
               <Label htmlFor="code">Course code</Label>
-              <Input id="code" defaultValue="CS204" />
+              <Input id="code" value={meta.code} onChange={(e) => setMeta((m) => ({ ...m, code: e.target.value }))} />
             </div>
             <div className="space-y-2">
               <Label htmlFor="dur">Exam duration (min)</Label>
-              <Input id="dur" type="number" defaultValue={120} />
+              <Input id="dur" type="number" value={meta.duration} onChange={(e) => setMeta((m) => ({ ...m, duration: Number(e.target.value) }))} />
             </div>
             <div className="space-y-2">
               <Label htmlFor="marks">Total marks</Label>
-              <Input id="marks" type="number" defaultValue={100} />
+              <Input id="marks" type="number" value={meta.marks} onChange={(e) => setMeta((m) => ({ ...m, marks: Number(e.target.value) }))} />
             </div>
           </div>
         </Panel>
