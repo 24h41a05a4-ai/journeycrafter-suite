@@ -146,13 +146,21 @@ function Grading() {
               </div>
               <div className="space-y-2">
                 <Label htmlFor="comments">Examiner comments (visible to candidate)</Label>
-                <Textarea id="comments" rows={3} placeholder="Feedback and justification for marks…" />
+                <Textarea
+                  id="comments"
+                  rows={3}
+                  value={comments}
+                  onChange={(e) => setComments(e.target.value)}
+                  placeholder="Feedback and justification for marks…"
+                />
               </div>
               <div className="flex gap-2">
-                <Button variant="secondary" className="flex-1">
+                <Button variant="secondary" className="flex-1" onClick={skip}>
                   Skip
                 </Button>
-                <Button className="flex-1">Save & next</Button>
+                <Button className="flex-1" onClick={saveAndNext}>
+                  Save &amp; next
+                </Button>
               </div>
             </div>
           </Panel>
