@@ -151,12 +151,21 @@ function ExamBuilder() {
         </DataTable>
       </Panel>
 
-      <Panel title="Allowed languages for section C">
+      <Panel title="Allowed languages for section C" subtitle="Click a language to allow or disallow it">
         <div className="flex flex-wrap gap-2">
           {LANGUAGES.map((l) => (
-            <Tag key={l.name} tone={l.enabled ? "success" : "neutral"}>
-              {l.name} {l.version}
-            </Tag>
+            <button
+              key={l.name}
+              type="button"
+              onClick={() => {
+                setLangs((s) => ({ ...s, [l.name]: !s[l.name] }));
+                toast.info(`${l.name} ${langs[l.name] ? "removed from" : "allowed for"} section C`);
+              }}
+            >
+              <Tag tone={langs[l.name] ? "success" : "neutral"}>
+                {l.name} {l.version}
+              </Tag>
+            </button>
           ))}
         </div>
       </Panel>
