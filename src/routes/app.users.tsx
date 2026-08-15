@@ -43,7 +43,7 @@ const PERMISSIONS: { role: Role; scope: string }[] = [
 
 type Account = { id: string; name: string; email: string; role: string; mfa: boolean; state: string };
 
-const ROLE_OPTIONS: Role[] = ROLES ?? ["STUDENT", "FACULTY", "PROCTOR", "ADMIN"];
+const ROLE_OPTIONS: Role[] = ROLES;
 
 function UsersScreen() {
   const [accounts, setAccounts] = useState<Account[]>(USERS as Account[]);
