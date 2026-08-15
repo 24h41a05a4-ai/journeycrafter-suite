@@ -25,8 +25,26 @@ export const Route = createFileRoute("/app/incidents")({
 function Incidents() {
   const { user } = useAuth();
   const controller = user?.role === "ADMIN";
+  const [cases, setCases] = useState(INCIDENTS.map((i) => ({ ...i, note: "" })));
   const [sel, setSel] = useState(INCIDENTS[0]!.id);
-  const incident = INCIDENTS.find((i) => i.id === sel)!;
+  const [note, setNote] = useState("");
+  const incident = cases.find((i) => i.id === sel) ?? cases[0]!;
+
+  const decide = (status: string, label: string, tone: "success" | "warning" | "danger") => {
+    if (note.trim().length < 8) {
+      toast.error("A written reason is mandatory", { description: "Enter at least 8 characters — decisions are audited." });
+      return;
+    }
+    setCases((list) => list.map((c) => (c.id === incident.id ? { ...c, status, note: note.trim() } : c)));
+    const notify = tone === "danger" ? toast.warning : tone === "warning" ? toast.info : toast.success;
+    notify(`${incident.id} · ${label}`, {
+      description: `Recorded by ${user?.name ?? "reviewer"} at ${nowStamp()} · appended to the audit chain`,
+    });
+    setNote("");
+  };
+
+  const open = cases.filter((c) => c.status !== "DISMISSED" && c.status !== "VOIDED").length;
+
 
   return (
     <>
