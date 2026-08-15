@@ -1,7 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Download, ShieldCheck, Search } from "lucide-react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { downloadCsv } from "@/lib/actions";
 import { Input } from "@/components/ui/input";
 import { AUDIT_EVENTS } from "@/lib/mock-data";
 import { DataTable, PageHeader, Panel, Stat, Tag, Td } from "@/components/ztap/primitives";
