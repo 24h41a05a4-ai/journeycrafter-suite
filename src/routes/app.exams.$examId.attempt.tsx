@@ -71,6 +71,7 @@ function Attempt() {
   const [choice, setChoice] = useState<number | null>(null);
   const [lang, setLang] = useState("Python");
   const [ran, setRan] = useState(false);
+  const [marked, setMarked] = useState<number[]>([]);
 
   useEffect(() => {
     const t = setInterval(() => {
