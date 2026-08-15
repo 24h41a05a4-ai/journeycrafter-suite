@@ -86,11 +86,11 @@ function SettingsScreen() {
             <div className="grid gap-4 border-t border-border pt-4 sm:grid-cols-2">
               <div className="space-y-2">
                 <Label htmlFor="idle">Idle timeout (min)</Label>
-                <Input id="idle" type="number" defaultValue={10} />
+                <Input id="idle" type="number" value={idle} onChange={(e) => setIdle(Number(e.target.value))} />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="ret">Evidence retention (days)</Label>
-                <Input id="ret" type="number" defaultValue={365} />
+                <Input id="ret" type="number" value={retention} onChange={(e) => setRetention(Number(e.target.value))} />
               </div>
             </div>
           </div>
