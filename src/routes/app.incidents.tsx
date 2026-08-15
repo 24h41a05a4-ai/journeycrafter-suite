@@ -71,7 +71,7 @@ function Incidents() {
       <div className="grid gap-4 lg:grid-cols-[1fr_0.9fr]">
         <Panel title="Incidents">
           <DataTable columns={["Ref", "Candidate", "Signal", "Severity", "Status"]}>
-            {INCIDENTS.map((i) => (
+            {cases.map((i) => (
               <tr
                 key={i.id}
                 onClick={() => setSel(i.id)}
