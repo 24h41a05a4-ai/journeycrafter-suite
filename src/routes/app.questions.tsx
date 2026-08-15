@@ -37,15 +37,43 @@ export const Route = createFileRoute("/app/questions")({
 
 const FILTERS = ["ALL", "MCQ_SINGLE", "MCQ_MULTI", "TEXT_SHORT", "TEXT_ESSAY", "CODING"] as const;
 
+type Item = (typeof QUESTION_BANK)[number];
+
 function QuestionBank() {
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>("ALL");
   const [q, setQ] = useState("");
+  const [items, setItems] = useState<Item[]>(QUESTION_BANK);
+  const [open, setOpen] = useState(false);
+  const [draft, setDraft] = useState({ stem: "", type: "MCQ_SINGLE", topic: "", marks: 1 });
 
-  const rows = QUESTION_BANK.filter(
+  const rows = items.filter(
     (row) =>
       (filter === "ALL" || row.type === filter) &&
       (q === "" || `${row.id} ${row.stem} ${row.topic}`.toLowerCase().includes(q.toLowerCase())),
   );
+
+  const createItem = () => {
+    if (draft.stem.trim().length < 10) {
+      toast.error("Question stem must be at least 10 characters");
+      return;
+    }
+    const item = {
+      id: refId("Q-90"),
+      stem: draft.stem.trim(),
+      type: draft.type as Item["type"],
+      topic: draft.topic.trim() || "Unclassified",
+      difficulty: "MEDIUM",
+      bloom: "Apply",
+      marks: Number(draft.marks) || 1,
+      grading: draft.type === "TEXT_ESSAY" || draft.type === "TEXT_SHORT" ? "MANUAL" : "AUTO",
+      status: "DRAFT",
+      version: 1,
+    } as Item;
+    setItems((i) => [item, ...i]);
+    setOpen(false);
+    setDraft({ stem: "", type: "MCQ_SINGLE", topic: "", marks: 1 });
+    toast.success(`${item.id} created as draft v1`, { description: "Sent to peer review before it can enter a paper" });
+  };
 
   return (
     <>
@@ -54,18 +82,83 @@ function QuestionBank() {
         title="Question bank"
         description="Every question is versioned and encrypted at rest. Items are released to a paper only at exam start; authors cannot view live candidate responses."
         actions={
-          <Button size="sm">
+          <Button size="sm" onClick={() => setOpen(true)}>
             <Plus className="size-4" /> New question
           </Button>
         }
       />
 
       <div className="grid gap-4 sm:grid-cols-4">
-        <Stat label="Total items" value={218} tone="primary" />
-        <Stat label="Coding items" value={34} />
-        <Stat label="Awaiting review" value={6} tone="warning" />
+        <Stat label="Total items" value={items.length} tone="primary" />
+        <Stat label="Coding items" value={items.filter((i) => i.type === "CODING").length} />
+        <Stat label="Awaiting review" value={items.filter((i) => i.status === "DRAFT").length} tone="warning" />
         <Stat label="Retired versions" value={57} />
       </div>
+
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>New question</DialogTitle>
+            <DialogDescription>
+              Items are created as drafts. Grading mode is derived from the question type.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="stem">Question stem</Label>
+              <Textarea
+                id="stem"
+                rows={3}
+                value={draft.stem}
+                onChange={(e) => setDraft((d) => ({ ...d, stem: e.target.value }))}
+                placeholder="Which traversal of a BST yields keys in ascending order?"
+              />
+            </div>
+            <div className="grid gap-4 sm:grid-cols-3">
+              <div className="space-y-2 sm:col-span-1">
+                <Label>Type</Label>
+                <Select value={draft.type} onValueChange={(v) => setDraft((d) => ({ ...d, type: v }))}>
+                  <SelectTrigger>
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {FILTERS.filter((f) => f !== "ALL").map((f) => (
+                      <SelectItem key={f} value={f}>
+                        {f.replaceAll("_", " ")}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="topic">Topic</Label>
+                <Input
+                  id="topic"
+                  value={draft.topic}
+                  onChange={(e) => setDraft((d) => ({ ...d, topic: e.target.value }))}
+                  placeholder="Trees"
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="marks">Marks</Label>
+                <Input
+                  id="marks"
+                  type="number"
+                  min={1}
+                  value={draft.marks}
+                  onChange={(e) => setDraft((d) => ({ ...d, marks: Number(e.target.value) }))}
+                />
+              </div>
+            </div>
+          </div>
+          <DialogFooter>
+            <Button variant="secondary" onClick={() => setOpen(false)}>
+              Cancel
+            </Button>
+            <Button onClick={createItem}>Create draft</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
 
       <Panel
         title="Items"
