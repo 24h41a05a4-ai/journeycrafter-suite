@@ -62,10 +62,10 @@ function Incidents() {
       />
 
       <div className="grid gap-4 sm:grid-cols-4">
-        <Stat label="Open cases" value={3} tone="warning" />
-        <Stat label="Critical" value={1} tone="danger" />
-        <Stat label="Dismissed (24h)" value={7} tone="success" />
-        <Stat label="Escalated" value={1} tone="danger" />
+        <Stat label="Open cases" value={open} tone="warning" />
+        <Stat label="Critical" value={cases.filter((c) => c.severity === "CRITICAL").length} tone="danger" />
+        <Stat label="Dismissed" value={cases.filter((c) => c.status === "DISMISSED").length} tone="success" />
+        <Stat label="Escalated" value={cases.filter((c) => c.status === "ESCALATED").length} tone="danger" />
       </div>
 
       <div className="grid gap-4 lg:grid-cols-[1fr_0.9fr]">
