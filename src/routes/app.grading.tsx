@@ -77,20 +77,20 @@ function Grading() {
         eyebrow="Examiner"
         title="Grading queue"
         description="Candidate identity is masked. Every mark, change and comment is written to the audit trail with your examiner ID and a reason."
-        actions={<Tag tone="warning">41 pending</Tag>}
+        actions={<Tag tone="warning">{pendingIds.length} pending</Tag>}
       />
 
       <div className="grid gap-4 sm:grid-cols-4">
-        <Stat label="Pending" value={41} tone="warning" />
+        <Stat label="Pending" value={pendingIds.length} tone="warning" />
         <Stat label="Hybrid code reviews" value={9} tone="primary" />
-        <Stat label="Graded today" value={62} tone="success" />
+        <Stat label="Graded today" value={gradedToday} tone="success" />
         <Stat label="Disputes" value={2} tone="danger" />
       </div>
 
       <div className="grid gap-4 lg:grid-cols-[0.9fr_1.1fr]">
         <Panel title="Queue">
           <DataTable columns={["Submission", "Question", "Max", "Status"]}>
-            {GRADING_QUEUE.map((g) => (
+            {queue.map((g) => (
               <tr
                 key={g.id}
                 onClick={() => setSelected(g.id)}
