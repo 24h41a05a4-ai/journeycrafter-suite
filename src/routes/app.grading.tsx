@@ -31,9 +31,43 @@ const RUBRIC = [
 ];
 
 function Grading() {
+  const [queue, setQueue] = useState(GRADING_QUEUE.map((g) => ({ ...g })));
   const [selected, setSelected] = useState(GRADING_QUEUE[0]!.id);
   const [scores, setScores] = useState<number[]>([3, 2, 2, 1]);
+  const [comments, setComments] = useState("");
+  const [gradedToday, setGradedToday] = useState(62);
   const total = scores.reduce((a, b) => a + b, 0);
+
+  const pendingIds = queue.filter((g) => g.status !== "GRADED").map((g) => g.id);
+
+  const advance = (from: string) => {
+    const next = pendingIds.find((id) => id !== from);
+    if (next) setSelected(next);
+    setScores([0, 0, 0, 0]);
+    setComments("");
+    return next;
+  };
+
+  const skip = () => {
+    const next = advance(selected);
+    toast.info(next ? `Skipped ${selected}` : "No other pending submissions", {
+      description: next ? `Now grading ${next} — the skipped item stays in the queue.` : undefined,
+    });
+  };
+
+  const saveAndNext = () => {
+    if (comments.trim().length < 5) {
+      toast.error("Examiner comments are required", { description: "Candidates must see a justification for the marks." });
+      return;
+    }
+    setQueue((q) => q.map((g) => (g.id === selected ? { ...g, status: "GRADED" } : g)));
+    setGradedToday((n) => n + 1);
+    toast.success(`${selected} graded ${total}/10`, {
+      description: `Saved at ${nowStamp()} · rubric breakdown and comments written to the audit trail`,
+    });
+    advance(selected);
+  };
+
 
   return (
     <>
