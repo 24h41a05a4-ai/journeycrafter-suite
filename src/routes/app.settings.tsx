@@ -28,6 +28,27 @@ function SettingsScreen() {
   const [secureBrowser, setSecureBrowser] = useState(true);
   const [autoLock, setAutoLock] = useState(false);
   const [recording, setRecording] = useState(true);
+  const [idle, setIdle] = useState(10);
+  const [retention, setRetention] = useState(365);
+  const [runtimes, setRuntimes] = useState<Record<string, boolean>>(
+    Object.fromEntries(LANGUAGES.map((l) => [l.name, l.enabled])),
+  );
+  const [version, setVersion] = useState(41);
+
+  const save = () => {
+    if (idle < 1 || retention < 30) {
+      toast.error("Invalid policy values", {
+        description: "Idle timeout must be ≥ 1 min and evidence retention ≥ 30 days.",
+      });
+      return;
+    }
+    const next = version + 1;
+    setVersion(next);
+    const enabled = Object.entries(runtimes).filter(([, v]) => v).length;
+    toast.success(`Configuration saved as v${next}`, {
+      description: `MFA ${mfaRequired ? "required" : "optional"} · kiosk ${secureBrowser ? "on" : "off"} · auto-lock ${autoLock ? "on" : "off"} · recording ${recording ? "on" : "off"} · idle ${idle} min · retention ${retention} d · ${enabled} runtimes enabled`,
+    });
+  };
 
   return (
     <>
@@ -35,7 +56,14 @@ function SettingsScreen() {
         eyebrow="Administrator"
         title="Platform settings"
         description="Configuration changes are versioned and require a reason. Security-relevant toggles notify the Examination Controller."
-        actions={<Button size="sm">Save changes</Button>}
+        actions={
+          <div className="flex items-center gap-3">
+            <span className="label-mono">config v{version}</span>
+            <Button size="sm" onClick={save}>
+              Save changes
+            </Button>
+          </div>
+        }
       />
 
       <div className="grid gap-4 lg:grid-cols-2">
