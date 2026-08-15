@@ -36,7 +36,19 @@ function Audit() {
         title="Audit trail"
         description="Events are append-only and hash-chained; no role — including administrators — can edit or delete an entry. Auditors have read and export access only."
         actions={
-          <Button size="sm" variant="secondary">
+          <Button
+            size="sm"
+            variant="secondary"
+            onClick={() => {
+              downloadCsv("ztap-audit-evidence-pack.csv", [
+                ["Seq", "Timestamp (IST)", "Actor", "Action", "Target", "Chain hash"],
+                ...rows.map((e) => [e.seq, e.at, e.actor, e.action, e.target, e.hash]),
+              ]);
+              toast.success("Evidence pack exported", {
+                description: `${rows.length} hash-chained events · read-only copy`,
+              });
+            }}
+          >
             <Download className="size-4" /> Export evidence pack
           </Button>
         }
