@@ -123,7 +123,13 @@ function SettingsScreen() {
               <Td className="font-mono text-xs">{l.time} ms</Td>
               <Td className="font-mono text-xs">{l.mem} MB</Td>
               <Td>
-                <Switch defaultChecked={l.enabled} />
+                <Switch
+                  checked={runtimes[l.name] ?? false}
+                  onCheckedChange={(v) => {
+                    setRuntimes((r) => ({ ...r, [l.name]: Boolean(v) }));
+                    toast.info(`${l.name} ${v ? "enabled" : "disabled"} for new exams`);
+                  }}
+                />
               </Td>
             </tr>
           ))}
